@@ -140,7 +140,9 @@ public class HomeController {
 
         ModelAndView mv;
 
-        String uploadDir = "src/main/resources/static/dp";
+        String uploadDir =
+                System.getProperty("user.dir")
+                + "/src/main/webapp/dp";
 
         File dir = new File(uploadDir);
         if (!dir.exists()) {

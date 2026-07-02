@@ -101,11 +101,11 @@ style="width:40px;height:40px;border-radius:50%;">
     </div>
   </header>
 
-  <!-- ── HERO BANNER ── -->
+  <!-- ── HERO BANNER ── 
   <section class="hero" id="heroBanner">
     <div class="hero__inner">
       <div class="hero__tag" id="electionTag">Active Election</div>
-      <h1 class="hero__title" id="heroTitle">General Elections 2024</h1>
+      <h1 class="hero__title" id="heroTitle">General Elections 2026</h1>
       <p class="hero__sub" id="heroSub">Your vote shapes the nation. Cast it with confidence.</p>
       <div class="hero__meta" id="heroMeta">
         <span class="meta-pill">
@@ -124,7 +124,7 @@ style="width:40px;height:40px;border-radius:50%;">
       <div class="deco-ring deco-ring--2"></div>
       <div class="deco-circle"></div>
     </div>
-  </section>
+  </section>-->
 
   <!-- ── MAIN CONTENT ── -->
   <main class="main">

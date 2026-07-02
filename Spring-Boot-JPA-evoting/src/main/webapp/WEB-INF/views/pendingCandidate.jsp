@@ -212,7 +212,7 @@ if (msg != null) {
 
                 <td>
                     <% if (c.getPartySymbol() != null && !c.getPartySymbol().isEmpty()) { %>
-                        <img src="<%= request.getContextPath() %>/party/<%= c.getPartySymbol() %>" alt="symbol" class="party-symbol">
+                        <img src="<%= request.getContextPath() %>/dp/<%= c.getPartySymbol() %>" alt="symbol" class="party-symbol">
                     <% } else { %>
                         <span style="color:#64748b;font-size:12px;">N/A</span>
                     <% } %>

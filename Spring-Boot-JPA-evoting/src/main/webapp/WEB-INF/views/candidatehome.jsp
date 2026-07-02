@@ -18,7 +18,8 @@ if(c == null)
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/candi.css">
+  <link rel="stylesheet"
+href="<%= request.getContextPath() %>/css/candi.css">
 </head>
 <body>
 
@@ -27,10 +28,10 @@ if(c == null)
     <div class="gov-strip-inner">
       <span class="gov-strip-left">
         <img class="ashoka" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/60px-Emblem_of_India.svg.png" alt="Emblem of India" />
-        भारत सरकार &nbsp;|&nbsp; Government of India
+         Government of India
       </span>
       <span class="gov-strip-right">
-        <span class="strip-dot green"></span> Secure Portal &nbsp;|&nbsp; Last login: Today, 09:41 AM
+        <span class="strip-dot green"></span> Secure Portal 
       </span>
     </div>
   </div>
@@ -368,8 +369,10 @@ if(c == null)
   </footer>
 
   <script>
+  window.contextPath = "<%= request.getContextPath() %>";
 
-const candidate = {
+window.candidate = {
+		
 
   username: "<%= c.getUsername() %>",
   aadhaar: "<%= c.getAadhaar() %>",
@@ -386,14 +389,13 @@ const candidate = {
   hasVoted: <%= c.isHasVoted() %>,
   isApproved: <%= c.getIsApproved() %>,
 
-  dp: null,
-  partySymbol: null,
-
+  dp: "<%= c.getDp() %>",
+  partySymbol: "<%= c.getPartySymbol() %>",
   totalVotes: 0,
   totalConstituencyVotes: 0
 };
 
 </script>
-  <script src="js/candi.js"></script>
+  <script src="<%= request.getContextPath() %>/js/candi.js"></script>
 </body>
 </html>
