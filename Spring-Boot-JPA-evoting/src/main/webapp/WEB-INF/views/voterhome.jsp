@@ -254,7 +254,7 @@ if(!v.isHasVoted()){
     <input 
         type="hidden"
         name="electionId"
-        value="<%= e.getId() %>"
+        value="<%= e.getElectionId() %>"
     >
 
     <input 

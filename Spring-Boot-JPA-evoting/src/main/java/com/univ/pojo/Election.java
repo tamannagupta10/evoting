@@ -12,42 +12,41 @@ import jakarta.persistence.Table;
 public class Election {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "electionId")
-    private int id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "election_id")
+    private int electionId;
 
-    @Column(name = "electionTitle", nullable = false)
+    @Column(name = "election_title", nullable = false)
     private String title;
+
+    @Column(name = "created_by")
+    private String createdBy;
+
+    @Column(name = "start_date")
+    private String startDate;
+
+    @Column(name = "end_date")
+    private String endDate;
+
     private String constituency;
 
     @Column(nullable = false)
     private String status;
 
-    private String startDate;
-    private String endDate;
-
-    private String createdBy;
     private String description;
 
-    public String getConstituency() {
-		return constituency;
-	}
-
-	public void setConstituency(String constituency) {
-		this.constituency = constituency;
-	}
-
-	// Default Constructor
-    public Election() {}
-
-    // Getters & Setters
-
-    public int getId() {
-        return id;
+    // Default Constructor
+    public Election() {
     }
 
-    public void setId(int id) {
-        this.id = id;
+    // Getters and Setters
+
+    public int getElectionId() {
+        return electionId;
+    }
+
+    public void setElectionId(int electionId) {
+        this.electionId = electionId;
     }
 
     public String getTitle() {
@@ -58,12 +57,12 @@ public class Election {
         this.title = title;
     }
 
-    public String getStatus() {
-        return status;
+    public String getCreatedBy() {
+        return createdBy;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
     }
 
     public String getStartDate() {
@@ -82,12 +81,20 @@ public class Election {
         this.endDate = endDate;
     }
 
-    public String getCreatedBy() {
-        return createdBy;
+    public String getConstituency() {
+        return constituency;
     }
 
-    public void setCreatedBy(String createdBy) {
-        this.createdBy = createdBy;
+    public void setConstituency(String constituency) {
+        this.constituency = constituency;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     public String getDescription() {

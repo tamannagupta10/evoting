@@ -387,7 +387,7 @@ window.candidate = {
   partyName: "<%= c.getPartyName() %>",
 
   hasVoted: <%= c.isHasVoted() %>,
-  isApproved: <%= c.getIsApproved() %>,
+  isApproved: "<%= c.getIsApproved() %>",
 
   dp: "<%= c.getDp() %>",
   partySymbol: "<%= c.getPartySymbol() %>",

@@ -165,7 +165,7 @@ button {
           for(Election e : list){
       %>
       <tr>
-        <td><%= e.getId() %></td>
+        <td><%= e.getElectionId() %></td>
         <td><%= e.getTitle() %></td>
         <td><%= e.getStatus() %></td>
         <td><%= e.getStartDate() %></td>
@@ -175,17 +175,17 @@ button {
 
         <td>
           <form action="startElection" method="post" style="display:inline;">
-            <input type="hidden" name="id" value="<%= e.getId() %>">
+            <input type="hidden" name="id" value="<%= e.getElectionId() %>">
             <button class="start">Start</button>
           </form>
 
           <form action="endElection" method="post" style="display:inline;">
-            <input type="hidden" name="id" value="<%= e.getId() %>">
+            <input type="hidden" name="id" value="<%= e.getElectionId() %>">
             <button class="end">End</button>
           </form>
 
           <form action="deleteElection" method="post" style="display:inline;">
-            <input type="hidden" name="id" value="<%= e.getId() %>">
+            <input type="hidden" name="id" value="<%= e.getElectionId() %>">
             <button class="delete">Delete</button>
           </form>
         </td>

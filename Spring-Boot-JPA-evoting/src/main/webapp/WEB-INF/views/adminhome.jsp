@@ -251,7 +251,7 @@
           for(Election e : elections){
       %>
       <tr>
-        <td><%= e.getId() %></td>
+        <td><%= e.getElectionId() %></td>
         <td><%= e.getTitle() %></td>
         <td><%= e.getStatus() %></td>
         <td><%= e.getStartDate() %></td>
