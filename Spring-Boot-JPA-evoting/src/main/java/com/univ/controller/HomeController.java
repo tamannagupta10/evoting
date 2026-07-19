@@ -102,6 +102,13 @@ public class HomeController {
                 "resultCandidates",
                 resultCandidates
         );
+        List<Candidate> approvedCandidates =
+                candidateDao.getApprovedCandidates();
+
+        m.addAttribute(
+                "approvedCandidates",
+                approvedCandidates
+        );
 
         return "index";
     }
@@ -142,7 +149,14 @@ public class HomeController {
 
         String uploadDir =
                 System.getProperty("user.dir")
-                + "/src/main/resources/static/dp";
+                + File.separator
+                + "src"
+                + File.separator
+                + "main"
+                + File.separator
+                + "webapp"
+                + File.separator
+                + "dp";
 
         File dir = new File(uploadDir);
         if (!dir.exists()) {
@@ -339,6 +353,18 @@ public class HomeController {
     @GetMapping("/login")
     public String login() {
         return "login";
+    }
+    @GetMapping("/allCandidates")
+    public ModelAndView allCandidates() {
+
+        List<Candidate> candidates = candidateDao.getApprovedCandidates();
+
+        ModelAndView mv = new ModelAndView();
+
+        mv.addObject("candidates", candidates);
+        mv.setViewName("CandidatesList");
+
+        return mv;
     }
 
     // ================= LOGIN =================

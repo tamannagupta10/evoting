@@ -600,6 +600,12 @@ setTimeout(function(){
 <!-- ══════════════════════════════════════════════════
      8. APPROVED CANDIDATES PREVIEW
 ══════════════════════════════════════════════════ -->
+<%@ page import="java.util.*" %>
+<%@ page import="com.univ.pojo.Candidate" %>
+<%
+List<Candidate> approvedCandidates =
+(List<Candidate>) request.getAttribute("approvedCandidates");
+%>
 <section class="section candidates" id="candidates">
   <div class="container">
 
@@ -608,38 +614,62 @@ setTimeout(function(){
         <span class="section-label">Approved Candidates</span>
         <h2 class="section-title" style="margin-bottom:0;">Verified &amp; Approved</h2>
       </div>
-      <a href="#" class="btn btn-outline">View All 2,340 Candidates →</a>
+      <a href="allCandidates" class="btn btn-outline">
+    View All Candidates →
+</a>
     </div>
 
     <div class="candidates-grid">
-      <div class="cand-card">
-        <div class="cand-card-avatar" style="background:linear-gradient(135deg,#1A3A7A,#3B82F6);">A</div>
-        <div class="cand-card-name">Arjun Mehta</div>
-        <div class="cand-card-party">Indian National Congress</div>
-        <div class="cand-card-constituency">📍 Mumbai North</div>
-        <div class="verified-badge">✓ Verified</div>
-      </div>
-      <div class="cand-card">
-        <div class="cand-card-avatar" style="background:linear-gradient(135deg,#F5842A,#FFB347);">S</div>
-        <div class="cand-card-name">Sunita Rao</div>
-        <div class="cand-card-party">Bharatiya Janata Party</div>
-        <div class="cand-card-constituency">📍 Bengaluru South</div>
-        <div class="verified-badge">✓ Verified</div>
-      </div>
-      <div class="cand-card">
-        <div class="cand-card-avatar" style="background:linear-gradient(135deg,#16A96F,#22C98A);">R</div>
-        <div class="cand-card-name">Ravi Shankar</div>
-        <div class="cand-card-party">Aam Aadmi Party</div>
-        <div class="cand-card-constituency">📍 Delhi Central</div>
-        <div class="verified-badge">✓ Verified</div>
-      </div>
-      <div class="cand-card">
-        <div class="cand-card-avatar" style="background:linear-gradient(135deg,#7B2D8B,#A855F7);">P</div>
-        <div class="cand-card-name">Priyanka Verma</div>
-        <div class="cand-card-party">Samajwadi Party</div>
-        <div class="cand-card-constituency">📍 Lucknow East</div>
-        <div class="verified-badge">✓ Verified</div>
-      </div>
+      <%
+if(approvedCandidates != null && !approvedCandidates.isEmpty()){
+
+    int count = 0;
+
+    for(Candidate c : approvedCandidates){
+
+        if(count == 4)
+            break;
+%>
+
+<div class="cand-card">
+
+    <div class="cand-card-avatar"
+         style="background:linear-gradient(135deg,#1A3A7A,#3B82F6);">
+        <%= c.getUsername().charAt(0) %>
+    </div>
+
+    <div class="cand-card-name">
+        <%= c.getUsername() %>
+    </div>
+
+    <div class="cand-card-party">
+        <%= c.getPartyName() %>
+    </div>
+
+    <div class="cand-card-constituency">
+        📍 <%= c.getConstituency() %>
+    </div>
+
+    <div class="verified-badge">
+        ✓ Verified
+    </div>
+
+</div>
+
+<%
+        count++;
+    }
+}
+else{
+%>
+
+<p style="color:white;text-align:center;">
+    No Approved Candidates
+</p>
+
+<%
+}
+%>
     </div>
 
   </div>
@@ -798,7 +828,7 @@ setTimeout(function(){
 
      <%@ page import="java.util.*" %>
 <%@ page import="com.univ.pojo.Candidate" %>
-    <div class="results-grid">
+   <div class="results-grid">
 
       <%
 List<Candidate> resultCandidates =

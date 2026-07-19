@@ -19,7 +19,7 @@ List<Candidate> candidates =
 *{
     margin:0;
     padding:0;
-    box-sizing:border-box;
+    box-sizing:border-box
     font-family:'Poppins',sans-serif;
 }
 
@@ -222,14 +222,14 @@ if(candidates != null && !candidates.isEmpty())
     <div class="top-section">
 
         <img class="dp"
-            src="<%= request.getContextPath() %>/resources/dp/<%= c.getDp() %>">
+            src="<%= request.getContextPath() %>/dp/<%= c.getDp() %>">
 
         <div>
             <div class="name"><%= c.getUsername() %></div>
             <div class="role">Candidate</div>
 
             <img class="symbol-img"
-                src="<%= request.getContextPath() %>/resources/dp/<%= c.getPartySymbol() %>">
+                src="<%= request.getContextPath() %>/dp/<%= c.getPartySymbol() %>">
         </div>
 
     </div>
