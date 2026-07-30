@@ -11,7 +11,7 @@
 	<groupId>com.univ</groupId>
 	<artifactId>Spring-Boot-JPA-evoting</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<packaging>jar</packaging>
+	<packaging>war</packaging>
 	<name>Spring-Boot-JPA-evoting</name>
 	<description/>
 	<url/>
