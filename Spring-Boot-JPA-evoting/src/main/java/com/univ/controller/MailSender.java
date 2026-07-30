@@ -2,6 +2,7 @@ package com.univ.controller;
 
 import java.util.Properties;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import com.univ.pojo.Candidate;
@@ -18,11 +19,11 @@ import jakarta.mail.internet.MimeMessage;
 @Component
 public class MailSender {
 
-    private final String fromEmail =
-            "dhanarehimanshu578@gmail.com";
+    @Value("${mail.username}")
+    private String fromEmail;
 
-    private final String pass =
-            "sfse abpt ciyb nzsf";
+    @Value("${mail.password}")
+    private String pass;
 
     // ================= VOTER MAIL =================
 
@@ -159,4 +160,3 @@ public class MailSender {
         );
     }
 }
-
