@@ -976,5 +976,9 @@ public class HomeController {
 
         return mv;
     }
+    @GetMapping("/testjsp")
+    public String testJsp() {
+        return "login";
+    }
 }
 
